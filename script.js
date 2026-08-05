@@ -81,7 +81,29 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   document.querySelectorAll('.stat-num[data-count]').forEach((el) => counterObserver.observe(el));
 
-  // Contact form (demo submission)
+  // Lead capture -> Google Apps Script
+  // TODO: appsscript.gs deploy karke yahan Web app URL paste karo.
+  // Khali chhodne par form sirf demo success message dikhata hai.
+  const APP_SCRIPT_URL = '';
+
+  const sendLead = (data) => {
+    if (!APP_SCRIPT_URL) return;
+    try {
+      fetch(APP_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      }).catch((err) => console.error('Lead submit failed', err));
+    } catch (err) {
+      console.error('Lead submit failed', err);
+    }
+  };
+
+  const sourceValue = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+  document.querySelectorAll('input[name="source"]').forEach((s) => { s.value = sourceValue; });
+
+  // Contact form (lead submission)
   const form = document.getElementById('contactForm');
   const note = document.getElementById('formNote');
   form.addEventListener('submit', (e) => {
@@ -95,6 +117,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     note.textContent = 'Thank you! Our team will call you shortly.';
     note.style.color = '#2e7d32';
+    sendLead({
+      name,
+      phone,
+      email: (form.email && form.email.value.trim()) || '',
+      city: (form.city && form.city.value.trim()) || '',
+      message: (form.message && form.message.value.trim()) || '',
+      interest: (form.project && form.project.value) || '',
+      source: (form.source && form.source.value) || ''
+    });
     form.reset();
   });
 
@@ -145,6 +176,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       popupNote.textContent = 'Thank you! Our team will call you shortly.';
       popupNote.style.color = '#2e7d32';
+      sendLead({
+        name,
+        phone,
+        email: (popupForm.email && popupForm.email.value.trim()) || '',
+        city: (popupForm.city && popupForm.city.value.trim()) || '',
+        message: (popupForm.message && popupForm.message.value.trim()) || '',
+        interest: (popupForm.project && popupForm.project.value) || '',
+        source: (popupForm.source && popupForm.source.value) || ''
+      });
       popupForm.reset();
       setTimeout(closePopup, 1600);
     });

@@ -249,8 +249,11 @@
           <h3>Book a Site Visit</h3>
           <input type="text" name="name" placeholder="Your Name" required />
           <input type="tel" name="phone" placeholder="Phone Number" required />
+          <input type="email" name="email" placeholder="Email (optional)" />
+          <input type="text" name="city" placeholder="City" />
           <input type="text" name="project" value="Kunj Bihari Enclave" readonly />
           <textarea name="message" placeholder="Message (optional)" rows="3"></textarea>
+          <input type="hidden" name="source" value="" />
           <button type="submit" class="btn btn-primary btn-lg">Submit Enquiry</button>
           <p class="form-note" id="formNote"></p>
         </form>
@@ -291,6 +294,8 @@
       <form class="popup-form" id="popupForm">
         <input type="text" name="name" placeholder="Your Name" required />
         <input type="tel" name="phone" placeholder="Phone Number" required />
+        <input type="email" name="email" placeholder="Email (optional)" />
+        <input type="text" name="city" placeholder="City" />
         <select name="project">
           <option value="">Interested in…</option>
           <option selected>Kunj Bihari Enclave</option>
@@ -298,6 +303,7 @@
           <option>Bhawana Enclave</option>
         </select>
         <textarea name="message" placeholder="Message (optional)" rows="3"></textarea>
+        <input type="hidden" name="source" value="" />
         <button type="submit" class="btn btn-primary btn-lg">Request Call Back</button>
         <p class="form-note" id="popupNote"></p>
       </form>
@@ -321,6 +327,6 @@
 
   <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">â†‘</button>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
