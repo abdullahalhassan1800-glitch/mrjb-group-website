@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Extracted PDF Images Preview</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #111; color: #eee; }
+  h1 { color: #c9a24b; }
+  h2 { color: #fff; border-bottom: 1px solid #333; padding-bottom: 8px; margin-top: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .item { background: #1c1c1c; border: 1px solid #333; border-radius: 8px; overflow: hidden; }
+  .item img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .item .meta { padding: 8px 10px; font-size: 12px; color: #aaa; word-break: break-all; }
+  .item .name { color: #c9a24b; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>PDF se nikali hui images — Township photos verify karein</h1>
+
+<h2>Township (website gallery mein use ho rahi)</h2>
+<div class="grid" id="township"></div>
+
+<h2>Nearby Attractions (PDF se — Bhawana Enclave page par use ho rahi)</h2>
+<div class="grid" id="nearby"></div>
+
+<h2>Bhawana Enclave PDF</h2>
+<div class="grid" id="bhawana"></div>
+
+<h2>Kunj Bihari Enclave PDF</h2>
+<div class="grid" id="kunj"></div>
+
+<h2>Kunj Bihari Enclave — Nearby (PDF se)</h2>
+<div class="grid" id="kunjnearby"></div>
+
+<h2>Kunj Bihari Phase 1 PDF (master plan / layout)</h2>
+<div class="grid" id="phase1"></div>
+
+<h2>Kunj Bihari Phase 1 — Nearby (PDF se)</h2>
+<div class="grid" id="kunjp1nearby"></div>
+
+<script>
+const dirs = {
+  township: "images/township",
+  bhawana: "images/bhawana",
+  kunj: "images/kunj",
+  phase1: "images/kunj_phase1"
+};
+// Note: browser cannot list directories. Township images are known. Others are generated below by embedding known filenames from extraction log.
+const townshipFiles = ["township-1.jpg","township-2.jpg","township-3.jpg","township-4.jpg","township-5.jpg","township-6.jpg"];
+const nearbyFiles = ["airport.jpg","filmcity.jpg","medical-park.jpg","electronics.jpg","high-speed-rail.jpg","rapid-rail.jpg","logistics.jpg","yamuna-industrial.png"];
+
+// Selected representative images from each PDF (the medium/large photos, excluding ~40KB individual plot cards)
+const sel = {
+  bhawana: ["Bhawana_Enclave_3__img_785.jpg","Bhawana_Enclave_3__img_788.jpg","Bhawana_Enclave_3__img_791.jpg","Bhawana_Enclave_3__img_794.jpg","Bhawana_Enclave_3__img_797.jpg","Bhawana_Enclave_3__img_800.jpg","Bhawana_Enclave_3__img_336.jpg","masterplan-jewar.png","comfort-living.jpg","Bhawana_Enclave_3__img_398.jpg","Bhawana_Enclave_3__img_403.jpg","Bhawana_Enclave_3__img_419.jpg"],
+  kunj: ["Kunj_Bihari_Enclave_img_813.jpg","Kunj_Bihari_Enclave_img_816.jpg","Kunj_Bihari_Enclave_img_819.jpg","Kunj_Bihari_Enclave_img_1017.jpg","Kunj_Bihari_Enclave_img_363.jpg","Kunj_Bihari_Enclave_img_417.jpg","Kunj_Bihari_Enclave_img_436.jpg","Kunj_Bihari_Enclave_img_454.jpg","Kunj_Bihari_Enclave_img_422.jpg","Kunj_Bihari_Enclave_img_493.jpg"],
+  phase1: ["Kunj_Bihari_Enclave_Phase_1_1__img_396.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_930.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_1135.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_918.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_921.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_924.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_927.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_933.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_334.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_412.jpg","Kunj_Bihari_Enclave_Phase_1_1__img_458.jpg"]
+};
+
+function render(containerId, dir, files) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = files.map(f =>
+    `<div class="item"><img src="${dir}/${f}" loading="lazy" alt="${f}"/><div class="meta"><span class="name">${f}</span></div></div>`
+  ).join("");
+}
+render("township", dirs.township, townshipFiles);
+render("nearby", "images/nearby", nearbyFiles);
+render("bhawana", dirs.bhawana, sel.bhawana);
+render("kunj", dirs.kunj, sel.kunj);
+render("kunjnearby", "images/kunj/nearby", ["kunj_near_01.png","kunj_near_02.png","kunj_near_03.png","kunj_near_04.png","kunj_near_05.png","kunj_near_06.png"]);
+render("phase1", dirs.phase1, sel.phase1);
+render("kunjp1nearby", "images/kunj_phase1/nearby", ["kunjp1_near_01.png","kunjp1_near_02.png","kunjp1_near_03.png","kunjp1_near_04.png","kunjp1_near_05.png","kunjp1_near_06.png"]);
+</script>
+</body>
+</html>
