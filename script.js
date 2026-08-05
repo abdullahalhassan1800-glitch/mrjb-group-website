@@ -98,6 +98,65 @@ document.addEventListener('DOMContentLoaded', () => {
     form.reset();
   });
 
+  // Book Now popup
+  const popup = document.getElementById('bookPopup');
+  if (popup) {
+    const popupClose = document.getElementById('popupClose');
+    const popupForm = document.getElementById('popupForm');
+    const popupNote = document.getElementById('popupNote');
+
+    const openPopup = () => {
+      popup.classList.add('open');
+      popup.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('popup-open');
+      const nameInput = popupForm.querySelector('input[name="name"]');
+      if (nameInput) nameInput.focus();
+    };
+    const closePopup = () => {
+      popup.classList.remove('open');
+      popup.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('popup-open');
+      popupNote.textContent = '';
+    };
+
+    document.querySelectorAll('a[href="#contact"].btn, a[href="#contact"].float-book').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPopup();
+      });
+    });
+
+    popupClose.addEventListener('click', closePopup);
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) closePopup();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popup.classList.contains('open')) closePopup();
+    });
+
+    popupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = popupForm.name.value.trim();
+      const phone = popupForm.phone.value.trim();
+      if (!name || !phone) {
+        popupNote.textContent = 'Please fill in your name and phone number.';
+        popupNote.style.color = '#c62828';
+        return;
+      }
+      popupNote.textContent = 'Thank you! Our team will call you shortly.';
+      popupNote.style.color = '#2e7d32';
+      popupForm.reset();
+      setTimeout(closePopup, 1600);
+    });
+
+    if (!sessionStorage.getItem('bookPopupShown')) {
+      setTimeout(() => {
+        sessionStorage.setItem('bookPopupShown', '1');
+        openPopup();
+      }, 4500);
+    }
+  }
+
   // Lightbox gallery
   const galleryItems = [...document.querySelectorAll('.gallery-item')];
   if (galleryItems.length) {

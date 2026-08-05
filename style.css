@@ -555,3 +555,77 @@ tbody tr.total td { background: rgba(201,162,75,0.18); color: var(--gold); font-
   }
   .scroll-top { bottom: 76px; }
 }
+
+/* ---------- Book Now Popup ---------- */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 17, 33, 0.66);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.popup.open { opacity: 1; visibility: visible; }
+.popup-card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: 18px;
+  padding: 34px 30px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.35s ease;
+}
+.popup.open .popup-card { transform: translateY(0) scale(1); }
+.popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.popup-close:hover { background: var(--gold); color: #fff; }
+.popup-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.popup-card h3 { font-size: 1.55rem; margin-bottom: 6px; color: var(--navy); }
+.popup-sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
+.popup-form input, .popup-form select, .popup-form textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 13px;
+  background: var(--cream);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s;
+}
+.popup-form input:focus, .popup-form select:focus, .popup-form textarea:focus { border-color: var(--gold); }
+.popup-form button { width: 100%; border: none; }
+.popup-form .form-note { margin-top: 10px; }
+body.popup-open { overflow: hidden; }
