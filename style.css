@@ -502,75 +502,27 @@ tbody tr.total td { background: rgba(201,162,75,0.18); color: var(--gold); font-
   .landbank { padding: 26px 20px; }
 }
 
-/* ---------- Floating Actions (Call / WhatsApp / Book Now) ---------- */
+/* ---------- Floating WhatsApp ---------- */
 .float-actions {
   position: fixed;
   left: 24px;
   bottom: 24px;
   z-index: 950;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
-.float-call, .float-book { display: none; }
-.float-btn {
+.float-wa {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 13px 20px;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.3px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
   color: #fff;
   text-decoration: none;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
-.float-btn .ico { font-size: 1.2rem; line-height: 1; }
-.float-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32); }
-.float-call { background: #1e88e5; }
-.float-wa {
-  background: #25d366;
-  width: 56px;
-  height: 56px;
-  padding: 0;
-  border-radius: 50%;
-}
-.float-wa:hover { background: #1ebe5b; }
-.float-wa span { display: none; }
-.float-book { background: var(--gold); }
-
-@media (max-width: 900px) {
-  .float-actions {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    flex-direction: row;
-    gap: 0;
-    justify-content: space-between;
-    padding: 8px 10px;
-    background: rgba(20, 33, 61, 0.94);
-    border-radius: 16px 16px 0 0;
-    backdrop-filter: blur(6px);
-  }
-  .float-btn {
-    flex: 1;
-    justify-content: center;
-    padding: 11px 6px;
-    font-size: 0.84rem;
-    border-radius: 12px;
-  }
-  .float-call, .float-book { display: flex; }
-  .float-wa {
-    width: auto;
-    height: auto;
-    border-radius: 12px;
-  }
-  .float-wa span { display: inline; }
-  .scroll-top { bottom: 76px; }
-}
+.float-wa:hover { transform: translateY(-3px); background: #1ebe5b; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32); }
 
 /* ---------- Book Now Popup ---------- */
 .popup {
