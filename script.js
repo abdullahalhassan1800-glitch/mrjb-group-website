@@ -189,12 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(closePopup, 1600);
     });
 
-    if (!sessionStorage.getItem('bookPopupShown')) {
-      setTimeout(() => {
-        sessionStorage.setItem('bookPopupShown', '1');
-        openPopup();
-      }, 4500);
-    }
+    setTimeout(openPopup, 2500);
   }
 
   // Lightbox gallery
