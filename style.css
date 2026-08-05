@@ -95,7 +95,12 @@ a { text-decoration: none; color: inherit; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0 60px; color: #fff; }
-.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.hero-slides { position: absolute; inset: 0; overflow: hidden; }
+.hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.05); transition: opacity 1.2s ease, transform 6s ease; }
+.hero-slide.active { opacity: 1; transform: scale(1); }
+.hero-dots { position: absolute; bottom: 28px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; z-index: 3; }
+.hero-dot { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.45); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+.hero-dot.active { background: var(--gold); transform: scale(1.25); }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(9,17,35,0.92) 20%, rgba(20,33,61,0.55) 60%, rgba(20,33,61,0.35)); }
 .hero-content { position: relative; z-index: 2; }
 

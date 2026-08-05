@@ -29,6 +29,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // Scroll to top
   scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+  // Hero slideshow
+  const slides = document.querySelectorAll('.hero-slide');
+  if (slides.length) {
+    const dots = document.querySelectorAll('.hero-dot');
+    let current = 0;
+    let timer;
+    const go = (i) => {
+      slides.forEach((s) => s.classList.remove('active'));
+      dots.forEach((d) => d.classList.remove('active'));
+      slides[i].classList.add('active');
+      dots[i].classList.add('active');
+      current = i;
+    };
+    const next = () => go((current + 1) % slides.length);
+    const restart = () => { clearInterval(timer); timer = setInterval(next, 4500); };
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); restart(); }));
+    restart();
+  }
+
   // Active nav link on scroll
   const sections = document.querySelectorAll('section[id]');
   const navAnchors = navLinks.querySelectorAll('a[href^="#"]:not(.nav-cta)');

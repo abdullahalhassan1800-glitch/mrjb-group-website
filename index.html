@@ -7,7 +7,7 @@
   <title>MRJB Group | Building Trust, Crafting Lifestyles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
 
@@ -40,7 +40,11 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="home">
-    <div class="hero-bg" style="background-image: url('images/hero.jpg');"></div>
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image: url('images/1.jpeg');"></div>
+      <div class="hero-slide" style="background-image: url('images/2.jpeg');"></div>
+      <div class="hero-slide" style="background-image: url('images/3.jpeg');"></div>
+    </div>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
       <span class="hero-badge">Premium Real Estate Portfolio</span>
@@ -59,6 +63,11 @@
         <div class="stat"><span class="stat-num" data-count="5">5★</span><span class="stat-label">Owner Rating</span></div>
         <div class="stat"><span class="stat-num">RERA</span><span class="stat-label">Aware Developer</span></div>
       </div>
+    </div>
+    <div class="hero-dots">
+      <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+      <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+      <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
     </div>
   </section>
 
@@ -429,6 +438,6 @@
 
   <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
