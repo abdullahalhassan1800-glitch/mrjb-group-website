@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       interest: (form.project && form.project.value) || '',
       source: (form.source && form.source.value) || ''
     });
-    form.reset();
+    setTimeout(() => { window.location.href = 'thank-you.html'; }, 800);
   });
 
   // Book Now popup
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
         source: (popupForm.source && popupForm.source.value) || ''
       });
       popupForm.reset();
-      setTimeout(closePopup, 1600);
+      setTimeout(() => { window.location.href = 'thank-you.html'; }, 800);
     });
 
     setTimeout(openPopup, 2500);
