@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Lead capture -> Google Apps Script
   // TODO: appsscript.gs deploy karke yahan Web app URL paste karo.
   // Khali chhodne par form sirf demo success message dikhata hai.
-  const APP_SCRIPT_URL = '';
+  const APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQ_FgT88syRVI2AkViGAdrbdpoAR3c4778yO-FucbEWDVcViGW_KRYt15M9W4BBifurQ/exec';
 
   const sendLead = (data) => {
     if (!APP_SCRIPT_URL) return;
