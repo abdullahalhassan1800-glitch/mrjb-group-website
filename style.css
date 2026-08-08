@@ -183,6 +183,14 @@ a { text-decoration: none; color: inherit; }
   color: var(--gold-dark);
   font-weight: 700;
 }
+.project-tag.delivered {
+  display: inline-block;
+  color: #fff;
+  background: #1e7d46;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
 .project-body h3 { font-size: 1.6rem; margin: 8px 0 10px; }
 .project-body p { color: var(--muted); font-size: 0.96rem; margin-bottom: 16px; }
 .project-features { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
